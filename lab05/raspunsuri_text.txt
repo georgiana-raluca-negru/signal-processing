@@ -1,0 +1,41 @@
+a.  Care este frecventa de esantionare a semnalului din Train.csv?
+    Numărul de mașini care trec printr-o intersecție a fost măsurat din oră în oră => semnalul este santionat cu frecventa de 
+    1/ora, 1/3600 Hz
+
+b. Ce interval de timp acopera esantioanele din fisier?
+    18288 esantioane de toate, in fiecare zi sunt 24 esantioane =? 762 zile 
+    762 zile => 25.4 luni ~= 25 luni (considerand ca fiecare luna are 30 de zile)
+    analizam toate datele si timestampul lor se observa ca ultima data este 25.09.2014, prima data inregistrata este    
+    25.08.2012. Este o diferenta de 2 ani si o luna, ~=25 luni
+
+c. Considerand ca semnalul este esantionat corect (fara aliere) si optim, care este frecventa maxima prezenta in semnal?
+    Se considera ca semnalul a fost esantionat corect(fara aliniere), prin urmare frecventa de esntionare este cel putin
+    frecventa nyquist
+    fs > 2B, unde B este frecventa maxima din semnalul compus
+    cu un fs = 1/ora, putem inregistra o frecventa maxima de 1/2 = 0.5 cicli/ora
+    1/7200 Hz
+
+e. Prezinta acest semnal o componenta continua? 
+    Da. Se observa ca, componenta de frecventa 0 (media semnalului) este diferita de 0 si foarte mare
+    Putem sacdea media din intreg semnalul sau sa egalm componenta de frecventa 0 cu 0.
+
+f.  1. 1/65829600.0 Hz, corespunde la ~762 de zile ~ 2 ani
+    2. 1/32914800.0 Hz, corespunde la ~281 zile ~ 1 an 
+    3. 1/86390.55118110235 Hz, corepsunde la ~1 zi
+    4. 1/21943199.999999996 Hz, corespunde la ~254 zile 
+
+h. - Pentru determinarea orei de inceput din zi, analizam semnlaul in fiecare ora a zilei (24 esantioane)
+   si identificam minimele locale si maximele locale. Traficul este crescut in timpul zilei (intre orele 8 si 9, la pranz, si spre terminarea
+   programului de munca) si mai scazut pe timpul serii. 
+   - Pentru determinarea zilei din saptamana, se analizeaza semnalul 7 zile (7*24 de esantiaone)
+   si se cauta gruparile de 5 zile consecutive cu trafic intens, urmat de 2 zile cu trafic scazut.
+   Putem determina pe baza asta ziua saptamanii.
+   - Pentru determinarea perioadei din an, analizam zile in timpul saptamanii in care ar sacdea brusc traficul 
+   (zi libera/vacanta). Ne putem raporta la sarbatorile de Craciun si anul nou, care sunt la distanta de o saptamana
+   - Pentru a determina anul exact, putem vedea in ce zi a saptamanii au picat anumite sarbatori identificate anterior
+
+   - Nu avem o localizare greografica. Nu stim cand sunt luate in considerare sarbatorile nationale, vacantele scoalare, sau weekendul.
+   - Semnalul contine zgomot si evenimente singulare (outliers) de tipul dezastre naturale, accidente, lucrari rutiere.
+
+
+
